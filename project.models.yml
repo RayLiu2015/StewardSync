@@ -1,0 +1,8 @@
+include:
+  - project.yml
+targets:
+  StewardMac:
+    sources:
+      - path: Models/VoiceModels
+        type: folder
+        buildPhase: resources

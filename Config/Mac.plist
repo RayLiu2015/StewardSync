@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>归集</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>按你的指示在这台 Mac 归档日历，不写回。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>仅在你主动录音时记录日记、想法和读书笔记。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>在本机转写腕记和拾音录音。</string>
+	<key>ReadingContainer</key>
+	<string>$(READING_CONTAINER)</string>
+	<key>ReadingHost</key>
+	<string>$(READING_HOST)</string>
+	<key>StewardDocumentContainer</key>
+	<string>$(STEWARD_DOCUMENTS)</string>
+	<key>StewardKey</key>
+	<string>$(STEWARD_PUBLIC_KEY)</string>
+	<key>WristContainer</key>
+	<string>$(WRIST_CONTAINER)</string>
+</dict>
+</plist>

@@ -1,0 +1,43 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.06,0.30,0.22,1.0"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.02,0.05,0.04,1.0"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Flight",
+      "layers": [
+        {
+          "name": "Pine",
+          "image-name-specializations": [
+            {
+              "value": "Pine.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "PineDark.png"
+            }
+          ],
+          "glass": false
+        }
+      ],
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

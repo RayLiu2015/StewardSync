@@ -1,0 +1,14 @@
+// Buildable without a developer account on macOS and in the simulators.
+STEWARD_PREFIX = org.example.stewardsync
+STEWARD_GROUP = group.$(STEWARD_PREFIX)
+MAC_PERMISSIONS = Config/Mac.entitlements
+PHONE_PERMISSIONS = Config/Phone.entitlements
+SHARE_PERMISSIONS = Config/Group.entitlements
+WATCH_PERMISSIONS =
+STEWARD_DOCUMENTS =
+WRIST_CONTAINER =
+READING_CONTAINER =
+READING_HOST =
+STEWARD_PUBLIC_KEY =
+#include? "Local.xcconfig"
+#include? "LocalReceiver.xcconfig"

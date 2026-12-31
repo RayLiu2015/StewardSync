@@ -1,0 +1,12 @@
+// Copy to Local.xcconfig, then supply an identifier prefix and team you own.
+STEWARD_PREFIX = org.example.stewardsync
+DEVELOPMENT_TEAM =
+STEWARD_DOCUMENTS = iCloud.$(STEWARD_PREFIX).documents
+WRIST_CONTAINER = iCloud.$(STEWARD_PREFIX).wrist
+READING_CONTAINER = iCloud.$(STEWARD_PREFIX).reading
+MAC_PERMISSIONS = Config/MacCloud.entitlements
+PHONE_PERMISSIONS = Config/PhoneCloud.entitlements
+SHARE_PERMISSIONS = Config/ShareCloud.entitlements
+WATCH_PERMISSIONS = Config/WatchCloud.entitlements
+// Optional. Only a hostname for a compatible HTTPS bookshelf, no credentials.
+READING_HOST =

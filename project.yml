@@ -1,0 +1,180 @@
+name: StewardSync
+options:
+  developmentLanguage: zh-Hans
+  deploymentTarget: { iOS: "18.0", macOS: "26.0", watchOS: "11.0" }
+  createIntermediateGroups: true
+packages:
+  WristNote:
+    path: WristNote
+configFiles:
+  Debug: Config/Defaults.xcconfig
+  Release: Config/Defaults.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.5.2"
+    CURRENT_PROJECT_VERSION: "116"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  StewardMac:
+    platform: macOS
+    type: application
+    sources:
+      - Brand/PineTheme.swift
+      - Brand/Elements.xcassets
+      - Brand/Labels.swift
+      - Shared
+      - Mac
+      - path: SourceTools
+        type: folder
+        buildPhase: resources
+      - path: Brand/PineLetter.icon
+        type: file
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: 归集
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).mac"
+        ASSETCATALOG_COMPILER_APPICON_NAME: PineLetter
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: PineAccent
+        CODE_SIGN_ENTITLEMENTS: "$(MAC_PERMISSIONS)"
+        INFOPLIST_FILE: Config/Mac.plist
+    dependencies:
+      - package: WristNote
+        product: WristCore
+  StewardPhone:
+    platform: iOS
+    type: application
+    sources:
+      - Brand/PineTheme.swift
+      - Brand/Elements.xcassets
+      - Brand/Labels.swift
+      - Shared
+      - Phone
+      - HealthShared
+      - Brand/Phone.xcassets
+      - path: Brand/PineLetter.icon
+        type: file
+        buildPhase: resources
+      - WristNote/Shared
+    settings:
+      base:
+        PRODUCT_NAME: StewardPhone
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).phone"
+        ASSETCATALOG_COMPILER_APPICON_NAME: PineLetter
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: PineAccent
+        CODE_SIGN_ENTITLEMENTS: "$(PHONE_PERMISSIONS)"
+        INFOPLIST_FILE: Config/Phone.plist
+    dependencies:
+      - package: WristNote
+        product: WristCore
+      - target: StewardShare
+        embed: true
+      - target: VitaSyncWidget
+        embed: true
+      - target: WristWatch
+        embed: true
+  StewardShare:
+    platform: iOS
+    type: app-extension
+    sources:
+      - Brand/PineTheme.swift
+      - Brand/Elements.xcassets
+      - Brand/Labels.swift
+      - path: Shared
+        excludes: [Area.swift, AreaQueue.swift]
+      - Share
+      - HealthShared/SharedIntake.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).phone.share"
+        CODE_SIGN_ENTITLEMENTS: "$(SHARE_PERMISSIONS)"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        INFOPLIST_FILE: Config/Share.plist
+  VitaSyncWidget:
+    platform: iOS
+    type: app-extension
+    sources:
+      - HealthShared
+      - Phone/AreaWidgetStatus.swift
+      - Brand/PineTheme.swift
+      - Brand/Elements.xcassets
+      - Widget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).phone.syncwidget"
+        CODE_SIGN_ENTITLEMENTS: Config/Group.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        INFOPLIST_FILE: Config/Widget.plist
+  WristDial:
+    type: app-extension
+    platform: watchOS
+    sources: [Dial, Brand/WatchStyle.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).phone.watchkitapp.dial"
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: 4
+        APPLICATION_EXTENSION_API_ONLY: YES
+        INFOPLIST_FILE: Config/Dial.plist
+  WristWatch:
+    type: application
+    platform: watchOS
+    sources: [Watch, WristNote/Shared, Brand/Watch.xcassets, Brand/WatchStyle.swift]
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: WhaleSongPine
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).phone.watchkitapp"
+        CODE_SIGN_ENTITLEMENTS: "$(WATCH_PERMISSIONS)"
+        TARGETED_DEVICE_FAMILY: 4
+        SKIP_INSTALL: YES
+        INFOPLIST_FILE: Config/Watch.plist
+    dependencies:
+      - target: WristDial
+        embed: true
+      - package: WristNote
+        product: WristCore
+  PhoneTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/Performance]
+    dependencies:
+      - target: StewardPhone
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).phone.tests"
+        GENERATE_INFOPLIST_FILE: YES
+  ShareFlowTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: StewardPhone
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(STEWARD_PREFIX).phone.sharetests"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: StewardPhone
+schemes:
+  StewardPhone:
+    build:
+      targets:
+        StewardPhone: all
+        PhoneTests: [test]
+        ShareFlowTests: [test]
+    test:
+      targets: [PhoneTests, ShareFlowTests]
+  StewardMac:
+    build:
+      targets:
+        StewardMac: all
+  WristWatch:
+    build:
+      targets:
+        WristWatch: all
+    run:
+      executable: WristWatch

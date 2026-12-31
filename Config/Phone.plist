@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).areas</string>
+	</array>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>归集</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).sync</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>stewardsync-health</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>只读取你选中的日历，用于归档与筛选健康相关安排。</string>
+	<key>NSCameraUsageDescription</key>
+	<string>拍摄检查报告和饮食照片，保存到你的私人健康档案。</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>读取你选择的健康与活动指标，保存到本机健康档案。</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>允许归集在锁屏或切换应用后继续记录大概位置。仅同步约 100 米见方的网格、采集时间和误差档，可在「连接」里随时暂停。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>开启大概位置后，归集在使用期间每 10 分钟尝试记录一个约 100 米见方的网格，加密同步到你的 Mac。原始坐标不会保存。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>只读取你选中的清单，用于归档与筛选健康相关待办。</string>
+	<key>StewardDocumentContainer</key>
+	<string>$(STEWARD_DOCUMENTS)</string>
+	<key>StewardGroup</key>
+	<string>$(STEWARD_GROUP)</string>
+	<key>StewardKey</key>
+	<string>$(STEWARD_PUBLIC_KEY)</string>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>fetch</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchPaper</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>WristContainer</key>
+	<string>$(WRIST_CONTAINER)</string>
+</dict>
+</plist>
