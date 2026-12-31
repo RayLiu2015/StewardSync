@@ -11,7 +11,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var authorizationRequestStatus: HKAuthorizationRequestStatus = .unknown
     @Published var isSyncing = false
     @Published var statusTitle = "正在准备同步"
-    @Published var statusDetail = "归集会自动连接应用自己的私有 iCloud 同步空间。"
+    @Published var statusDetail = "栖集会自动连接应用自己的私有 iCloud 同步空间。"
     @Published var lastSyncAt: Date?
 
     private let settings = BridgeSettings.shared
@@ -51,7 +51,7 @@ final class AppModel: ObservableObject {
         settings.resetIncrementalState()
         lastSyncAt = nil
         statusTitle = "历史范围已更新"
-        statusDetail = "下次同步会按新范围重新核对；归集会用稳定标识去重。"
+        statusDetail = "下次同步会按新范围重新核对；栖集会用稳定标识去重。"
     }
 
     func requestPermission() {
@@ -128,7 +128,7 @@ final class AppModel: ObservableObject {
             statusDetail = "HealthKit 在 Mac 和模拟器上不提供真实健康数据。"
         } else if !isSyncStorageReady {
             statusTitle = "正在准备私有同步空间"
-            statusDetail = "无需选择文件夹，归集会自动完成。"
+            statusDetail = "无需选择文件夹，栖集会自动完成。"
         } else if !hasRequestedPermission {
             statusTitle = "等待 HealthKit 授权"
             statusDetail = "只需在系统授权页确认选中的读取指标。"

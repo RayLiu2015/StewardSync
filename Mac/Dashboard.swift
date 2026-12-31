@@ -20,7 +20,7 @@ struct MainBar: View {
         HStack(spacing: 12) {
             HStack(spacing: 11) {
                 Postmark(side: 34)
-                Text("归集").font(.system(size: 21, weight: .bold)).foregroundStyle(Pine.ink)
+                Text("栖集").font(.system(size: 21, weight: .bold)).foregroundStyle(Pine.ink)
             }.frame(width: 125, alignment: .leading)
             Spacer(minLength: 0)
             HStack(spacing: 5) {

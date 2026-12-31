@@ -106,11 +106,11 @@ struct PlanningAuthorizationError: LocalizedError {
         switch status {
         case .denied, .writeOnly:
             let choice = channel == .calendar ? "选择「完全访问」" : "开启访问权限"
-            return "尚未允许读取\(channel.title)。请前往「设置」→「App」→「归集」→「\(channel.title)」，\(choice)。"
+            return "尚未允许读取\(channel.title)。请前往「设置」→「App」→「栖集」→「\(channel.title)」，\(choice)。"
         case .restricted:
             return "\(channel.title)访问受系统限制，请检查屏幕使用时间或设备管理中的限制设置。"
         default:
-            return "\(channel.title)读取授权未完成，请检查系统设置中的「归集」权限后重试。"
+            return "\(channel.title)读取授权未完成，请检查系统设置中的「栖集」权限后重试。"
         }
     }
 }

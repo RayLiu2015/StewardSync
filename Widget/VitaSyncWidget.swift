@@ -33,7 +33,7 @@ struct VitaSyncWidget: Widget {
         StaticConfiguration(kind: SyncSnapshotStore.widgetKind, provider: SyncTimeline()) { entry in
             SyncWidgetView(entry: entry)
         }
-        .configurationDisplayName("归集 · 同步")
+        .configurationDisplayName("栖集 · 同步")
         .description("查看健康核对状态和 Mac 收存位置的时间。轻点同步健康。")
         .supportedFamilies([.systemSmall, .systemMedium])
     }

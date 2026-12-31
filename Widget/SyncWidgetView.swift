@@ -19,7 +19,7 @@ struct SyncWidgetView: View {
 private extension AreaWidgetStatus {
     var label: String {
         switch phase {
-        case .unknown: "请打开归集"
+        case .unknown: "请打开栖集"
         case .off: "已关闭"
         case .waiting: "等待采集"
         case .pending: "待确认"
@@ -61,7 +61,7 @@ struct SyncWidgetContent: View {
                     .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                     .accessibilityHidden(true)
             }
-            Text("归集").font(.subheadline.bold())
+            Text("栖集").font(.subheadline.bold())
             Spacer(minLength: 0)
             if family == .systemSmall, area.receivedAt != nil, area.needsAttention {
                 Text(area.phase == .pending ? "位置待确认" : "位置待核对")
@@ -165,7 +165,7 @@ struct SyncWidgetContent: View {
                     HStack(spacing: 8) {
                         action
                         Spacer(minLength: 0)
-                        Text(snapshot.backgroundRegistrationFailed ? "后台通知未就绪，请打开归集" : "健康导出后仍需等待 Mac 接收")
+                        Text(snapshot.backgroundRegistrationFailed ? "后台通知未就绪，请打开栖集" : "健康导出后仍需等待 Mac 接收")
                             .font(.caption2).foregroundStyle(muted).lineLimit(1).minimumScaleFactor(0.76)
                     }
                 }

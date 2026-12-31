@@ -20,7 +20,7 @@ struct ContentView: View {
             .alert("管理健康权限", isPresented: $showingPermissionHelp) {
                 Button("知道了", role: .cancel) { }
             } message: {
-                Text("打开「健康」App → 右上角头像 → 隐私 → App → 归集，可查看和调整各项读取权限。\n\n已完成授权设置表示你已处理过系统授权页；iOS 不会向应用透露各项读取权限的开关状态。归集不会向 Apple 健康写入数据。")
+                Text("打开「健康」App → 右上角头像 → 隐私 → App → 栖集，可查看和调整各项读取权限。\n\n已完成授权设置表示你已处理过系统授权页；iOS 不会向应用透露各项读取权限的开关状态。栖集不会向 Apple 健康写入数据。")
             }
         }
     }
@@ -59,7 +59,7 @@ struct ContentView: View {
                     Text(model.needsPermissionRequest
                          ? (model.hasRequestedPermission ? "新增指标需要授权" : "授权读取选中的指标")
                          : "已完成授权设置").font(.subheadline.bold())
-                    Text(model.needsPermissionRequest ? "归集不会向 Apple 健康写入任何数据" : "读取范围以「健康」App 中的权限开关为准")
+                    Text(model.needsPermissionRequest ? "栖集不会向 Apple 健康写入任何数据" : "读取范围以「健康」App 中的权限开关为准")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -103,7 +103,7 @@ struct ContentView: View {
     private var privacyCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("隐私边界").font(.headline)
-            Label("归集不把健康指标发布到网页。", systemImage: "lock.shield")
+            Label("栖集不把健康指标发布到网页。", systemImage: "lock.shield")
             Label("启用同步后，健康记录会经你配置的 iCloud 容器传到 Mac。", systemImage: "icloud")
             Label("应用只请求读取权限，不会修改 Apple 健康。", systemImage: "hand.raised")
             Label("后台触发由 iOS 调度，不保证精确到某个时刻。", systemImage: "clock.badge.questionmark")

@@ -19,7 +19,7 @@ def read_app(folder):
 
 base = Path(__file__).resolve().parents[1]
 products = base / ".build/App/Build/Products"
-mac = products / "Debug/归集.app/Contents"
+mac = products / "Debug/栖集.app/Contents"
 phone = products / "Debug-iphonesimulator/StewardPhone.app"
 watch = phone / "Watch/WristWatch.app"
 apps = {
@@ -30,6 +30,9 @@ apps = {
     "phone.watchkitapp": read_app(watch),
     "phone.watchkitapp.dial": read_app(watch / "PlugIns/WristDial.appex"),
 }
+for member in ("mac", "phone", "phone.share", "phone.syncwidget"):
+    expected = "栖集 · 同步" if member == "phone.syncwidget" else "栖集"
+    require(apps[member]["CFBundleDisplayName"] == expected, f"应用显示名不匹配 {member}")
 prefix = apps["phone"]["CFBundleIdentifier"].removesuffix(".phone")
 for suffix, info in apps.items():
     require(info["CFBundleIdentifier"] == f"{prefix}.{suffix}", f"标识不匹配 {suffix}")

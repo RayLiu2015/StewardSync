@@ -10,7 +10,7 @@ struct VitaRootView: View {
     @Environment(\.scenePhase) private var scenePhase
     var body: some View {
         TabView(selection: $tabs.selection) {
-            PhoneHome().tabItem { Label("归集", systemImage: "tray.and.arrow.down") }.tag(4)
+            PhoneHome().tabItem { Label("栖集", systemImage: "tray.and.arrow.down") }.tag(4)
             HealthHome(navigation: tabs).tabItem { Label("健康", systemImage: "heart") }.tag(0)
             ArchiveListView().tabItem { Label("档案", systemImage: "tray.full") }.tag(2)
             ConnectionsView(planning: model.planning).tabItem { Label("连接", systemImage: "slider.horizontal.3") }.tag(3)

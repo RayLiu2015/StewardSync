@@ -36,7 +36,7 @@ struct ShareForm: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var destination: String {
-        if localHealth { return "仅保存健康图片、PDF 或文字。打开归集后按本机设置接收。" }
+        if localHealth { return "仅保存健康图片、PDF 或文字。打开栖集后按本机设置接收。" }
         guard StewardConfiguration.paired else { return "发送到 Mac 需要先配置 iCloud 和接收密钥。仍可将支持的资料仅存入手机健康档案。" }
         switch shelf {
         case .health: return "原件送到 Mac 的健康收件箱，并复制到待归档目录。核对后再正式入档。"
@@ -106,7 +106,7 @@ struct ShareForm: View {
                 .disabled(busy || !saved.isEmpty)
             }
             .background(Pine.canvas).scrollDismissesKeyboard(.interactively)
-            .navigationTitle("归集").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("栖集").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(done ? "完成" : "关闭", action: close).disabled(busy) }
                 if !done {
@@ -148,8 +148,8 @@ struct ShareForm: View {
             }
         }
         done = true
-        progress = localHealth ? "打开归集后，可在健康档案中查看。" : queued > 0 ?
-            "已保存到手机。有 \(queued) 份等待发送，打开归集后会重试。" : "Mac 收存后，可在归集首页查看回执。"
+        progress = localHealth ? "打开栖集后，可在健康档案中查看。" : queued > 0 ?
+            "已保存到手机。有 \(queued) 份等待发送，打开栖集后会重试。" : "Mac 收存后，可在栖集首页查看回执。"
     }
 }
 

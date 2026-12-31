@@ -109,7 +109,7 @@ struct LocalVoiceVault: VoiceVault {
         let bytes = try JSONEncoder().encode(value)
         var attrs = query
         attrs[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        attrs[kSecAttrLabel as String] = "归集 · 腕记 · 我的声音"
+        attrs[kSecAttrLabel as String] = "栖集 · 腕记 · 我的声音"
         attrs[kSecValueData as String] = bytes
         var status = SecItemAdd(attrs as CFDictionary,nil)
         if status == errSecDuplicateItem {

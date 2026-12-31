@@ -35,7 +35,7 @@ xcodegen generate
 
 工具在 `~/Library/Application Support/StewardSyncOpen/receiver.key` 创建接收私钥，并把配套公钥写入被 Git 忽略的 `Config/LocalReceiver.xcconfig`。已有身份会被复用。公钥和私钥不一致，或仅剩公钥配置时，工具会停止。私钥只留在接收机及其受保护的备份里。跨电脑构建手机端只需传递公钥配置。
 
-4. 在 Xcode 重新构建并运行 Mac、手机和配套手表应用。先在 Mac 打开归集，再从手机系统分享菜单选择「归集」，发送一条合成文字。确认手机收到了对应回执，Mac 的「收件箱」能打开原件。资料需要两端在线且 iCloud 可用才会完整到达。
+4. 在 Xcode 重新构建并运行 Mac、手机和配套手表应用。先在 Mac 打开栖集，再从手机系统分享菜单选择「栖集」，发送一条合成文字。确认手机收到了对应回执，Mac 的「收件箱」能打开原件。资料需要两端在线且 iCloud 可用才会完整到达。
 
 **换机或重装前先备份。** 保留整个 `StewardSyncOpen` 目录、本机配置和独立的私钥备份。若库或接收身份丢失，先恢复并核验原有备份。重新生成的私钥无法打开旧密钥对应的待收包。不要用另一组密钥覆盖现用安装。
 
@@ -51,7 +51,7 @@ python3 -B WristNote/scripts/receiver.py --listen "$LAN_IP" --pair
 python3 -B WristNote/scripts/receiver.py --listen "$LAN_IP"
 ```
 
-直连使用本机钥匙串、OpenSSL 和 Swift 编译器。配对后重新打开 Mac 上的归集，接收时保持应用和接收器运行。按 Control-C 停止接收器。仓库不安装登录项。
+直连使用本机钥匙串、OpenSSL 和 Swift 编译器。配对后重新打开 Mac 上的栖集，接收时保持应用和接收器运行。按 Control-C 停止接收器。仓库不安装登录项。
 
 ## Mac 来源和可选服务
 

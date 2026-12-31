@@ -90,7 +90,7 @@ enum CaptureFilter: Hashable {
         isStartingRecording = true; defer { isStartingRecording = false }
         let kind = library.recordingKind, book = library.snapshot.currentBookID
         guard await AVCaptureDevice.requestAccess(for: .audio) else {
-            error = "请在系统设置 → 隐私与安全性 → 麦克风中允许归集录音。"; return
+            error = "请在系统设置 → 隐私与安全性 → 麦克风中允许栖集录音。"; return
         }
         do {
             player?.stop(); playingID = nil

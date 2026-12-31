@@ -30,7 +30,7 @@ struct InboxList:View {
                 VStack(spacing: 14) {
                     PineGlyph(name: query.isEmpty ? "square.and.arrow.up" : "magnifyingglass", size: 56)
                     Text(query.isEmpty ? "等待首次分享" : "没有匹配的资料").font(.title2.bold()).foregroundStyle(Pine.ink)
-                    Text(query.isEmpty ? "在 iPhone 分享菜单选择「归集」，收到的原件会出现在这里。" : "试试其他文件名、分类或说明。")
+                    Text(query.isEmpty ? "在 iPhone 分享菜单选择「栖集」，收到的原件会出现在这里。" : "试试其他文件名、分类或说明。")
                         .foregroundStyle(Pine.muted)
                 }.frame(maxWidth: .infinity, maxHeight: .infinity).background(Pine.canvas)
             }

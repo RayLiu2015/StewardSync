@@ -24,7 +24,7 @@ import WristCore
             app.bundleIdentifier == Bundle.main.bundleIdentifier
         }
         if previous {
-            problem = "归集已在运行，请先退出另一个进程。"
+            problem = "栖集已在运行，请先退出另一个进程。"
             reading = nil
             wrist = nil
             return
@@ -110,12 +110,12 @@ import WristCore
     var body:some Scene {
         let _ = lifecycle.showHome = { [openWindow] in openWindow(id:"home") }
         let _ = lifecycle.prepareForExit = { [weak center] in center?.reading?.stopRecording() }
-        Window("归集",id:"home") {
+        Window("栖集",id:"home") {
             MainWindow(center:center)
                 .frame(minWidth:1020,minHeight:670)
         }.defaultSize(width:1160,height:760)
             .defaultLaunchBehavior(CommandLine.arguments.contains("--auto-sync") ? .suppressed : .presented)
-        MenuBarExtra("归集",systemImage:"tray.and.arrow.down.fill") {
+        MenuBarExtra("栖集",systemImage:"tray.and.arrow.down.fill") {
             TrayMenu(center:center)
         }
         Settings {
@@ -141,7 +141,7 @@ struct TrayMenu:View {
         Divider()
         Button("检查手机收件") { Task { await center.refresh(force: true) } }.disabled(center.working)
         SettingsLink { Text("设置…") }
-        Button("退出归集") { NSApp.terminate(nil) }.keyboardShortcut("q")
+        Button("退出栖集") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 }
 struct MainWindow: View {
@@ -172,7 +172,7 @@ struct MainWindow: View {
             .confirmationDialog("现在同步五项本地来源？", isPresented: $confirm) {
                 Button("开始同步") { Task { await center.run(center.sources) } }
             } message: {
-                Text("将读取已配置的健康导出、全部正常备忘录文件夹、可读日历、信息和本地微信导出。仅写入归集专用的本机档案。")
+                Text("将读取已配置的健康导出、全部正常备忘录文件夹、可读日历、信息和本地微信导出。仅写入栖集专用的本机档案。")
             }
         }
     }

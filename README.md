@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="Brand/PineLetter.icon/Assets/Pine.png" width="90" alt="归集的纸飞机图标">
+  <img src="Brand/PineLetter.icon/Assets/Pine.png" width="90" alt="栖集的纸飞机图标">
   <img src="Brand/Watch.xcassets/WhaleSongPine.appiconset/WhaleSongPine.png" width="90" alt="腕记的鲸鱼图标">
 </p>
 
-# 归集 · StewardSync
+# 栖集 · StewardSync
 
 在 iPhone 分享一份资料，在 Apple Watch 记下一段语音，回到 Mac 查看原件、转写和收件回执。三端使用 Swift 和 SwiftUI，源码、扩展、归档工具与合成测试都在这个仓库里。
 
@@ -14,6 +14,8 @@
 | Apple Watch | 主动录音、暂停、打标记，用快捷指令开录或停止，也能从表盘进入腕记 | `WristWatch`、`WristDial` |
 
 **初次构建使用本地模式。** 仓库不含 Apple 开发团队、可用的 iCloud 容器、接收身份、在线服务密钥、预训练模型或用户档案。跨设备收件、云同步与可选服务需要自己配置。
+
+原「归集」现名「栖集」。工程名、应用标识、容器与归档目录保持不变。升级时先退出旧版，继续使用原有本地配置。
 
 ## 运行
 
@@ -34,7 +36,7 @@ open StewardSync.xcodeproj
 - [数据流、文件位置、原声保留和提交前检查](PRIVACY.md)
 - [可选的本机说话人模型与第三方许可](Models/README.md)
 
-先用一段自编文字试投递。手机显示「待回执」时，打开接收 Mac 上的归集。等它完成校验并返回回执，再到收件箱检查原件。分类为「财务」不会产生交易，分享阅读资料也不会自动发布笔记。
+先用一段自编文字试投递。手机显示「待回执」时，打开接收 Mac 上的栖集。等它完成校验并返回回执，再到收件箱检查原件。分类为「财务」不会产生交易，分享阅读资料也不会自动发布笔记。
 
 ## 验证
 
@@ -50,3 +52,7 @@ iPhone 的单元测试和界面测试可在 Xcode 中选择 `StewardPhone`，使
 ## 许可
 
 项目采用 [MIT License](LICENSE)。可以商用、修改和分发，需保留版权与许可声明。另行下载的声音模型按其上游许可使用。
+
+## 同系列应用
+
+[栖笺](https://github.com/RayLiu2015/Dayleaf) · [栖墨](https://github.com/RayLiu2015/Sprout) · [栖匣](https://github.com/RayLiu2015/AppShelf)

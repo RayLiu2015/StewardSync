@@ -12,7 +12,7 @@ extension ConnectionsView {
                 Task {
                     do { try await planning.authorize(channel) }
                     catch let error as PlanningAuthorizationError { model.error = error.localizedDescription }
-                    catch { model.error = "\(channel.title)授权未完成，请稍后重试，或在系统设置中检查「归集」的权限。" }
+                    catch { model.error = "\(channel.title)授权未完成，请稍后重试，或在系统设置中检查「栖集」的权限。" }
                 }
             } label: {
                 HStack {
@@ -31,7 +31,7 @@ extension ConnectionsView {
             Button("前往设置") {
                 guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
                 openURL(url) { accepted in
-                    if !accepted { model.error = "无法打开设置，请手动进入「设置」→「App」→「归集」，检查\(channel.title)权限。" }
+                    if !accepted { model.error = "无法打开设置，请手动进入「设置」→「App」→「栖集」，检查\(channel.title)权限。" }
                 }
             }
             .accessibilityIdentifier("planning-settings-\(channel.rawValue)")

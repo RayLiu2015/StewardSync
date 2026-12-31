@@ -120,7 +120,7 @@ enum NoteFormatter {
         let url = self.root.appendingPathComponent("library.json")
         if FileManager.default.fileExists(atPath: url.path) {
             snapshot = try JSONDecoder().decode(LibrarySnapshot.self, from: Data(contentsOf: url))
-            guard snapshot.version == 1 else { throw LibraryError.message("资料来自较新的版本，请更新归集。") }
+            guard snapshot.version == 1 else { throw LibraryError.message("资料来自较新的版本，请更新栖集。") }
         } else { snapshot = LibrarySnapshot(); snapshot.recordingKind = .idea }
         try FileManager.default.createDirectory(at: audioDirectory, withIntermediateDirectories: true)
         // A terminated transcription is safe to retry; a recording remains available for recovery.

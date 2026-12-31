@@ -164,7 +164,7 @@ export async function closeIntakeBundle({
   } catch (error) {
     // A readable view is regenerable; a view failure must not prevent the
     // authoritative archive and its backup from completing successfully.
-    catalog = { status: 'attention', message: error.message, retry: '核对本机目录权限后再从归集同步' };
+    catalog = { status: 'attention', message: error.message, retry: '核对本机目录权限后再从栖集同步' };
   }
 
   return {

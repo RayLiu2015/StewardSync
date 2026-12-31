@@ -48,7 +48,7 @@ struct AreaSettings: View {
                     }
                 }
                 if tracker.permitted && tracker.reduced {
-                    Text("系统位置可能比网格更粗略。即使在设置中允许「精确位置」，归集也只保存约 \(AreaGrid.current.label)的网格。")
+                    Text("系统位置可能比网格更粗略。即使在设置中允许「精确位置」，栖集也只保存约 \(AreaGrid.current.label)的网格。")
                         .font(.footnote).foregroundStyle(Pine.ochre)
                 }
                 if tracker.always && tracker.enabled && (tracker.refreshUnavailable || backgroundOff) {
@@ -57,7 +57,7 @@ struct AreaSettings: View {
                 }
             } header: { Text("后台记录") } footer: {
                 if tracker.permitted && !tracker.always {
-                    Text("仅在归集处于前台时采集。锁屏或切换应用后停止采集，返回时不补记。")
+                    Text("仅在栖集处于前台时采集。锁屏或切换应用后停止采集，返回时不补记。")
                 } else {
                     Text("锁屏后继续记录需选择「始终」。后台定位会增加耗电，iOS 也可能延迟更新。没有新定位时会留空。")
                 }
@@ -88,7 +88,7 @@ struct AreaSettings: View {
                 if !tracker.notice.isEmpty { Text(tracker.notice).font(.footnote).foregroundStyle(Pine.ochre) }
                 if !tracker.progress.issue.isEmpty { Text(tracker.progress.issue).font(.footnote).foregroundStyle(Pine.ochre) }
             } header: { Text("归档状态") } footer: {
-                Text("在 Mac 的「归集 → 同步概览 → 大概位置」按天查看。关闭开关会停止采集和补传，已发出的内容仍可送达，历史记录会保留。")
+                Text("在 Mac 的「栖集 → 同步概览 → 大概位置」按天查看。关闭开关会停止采集和补传，已发出的内容仍可送达，历史记录会保留。")
             }
         }
         .pineList()

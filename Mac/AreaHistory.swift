@@ -125,7 +125,7 @@ struct AreaHistory: View {
                                            description: Text("原件已保留。请核对目录和记录校验值。"))
                 } else if rows.isEmpty {
                     ContentUnavailableView("还没有位置记录", systemImage: "location.circle",
-                                           description: Text("在 iPhone 打开「归集 → 连接 → 大概位置」，开启定期记录。"))
+                                           description: Text("在 iPhone 打开「栖集 → 连接 → 大概位置」，开启定期记录。"))
                 } else {
                     Table(rows) {
                         TableColumn("采集地时间") { row in Text(sampleClock(row.fix)).monospacedDigit() }.width(86)

@@ -41,7 +41,7 @@ final class ShareFlowTests:XCTestCase {
         app.launch()
         let tabs = app.tabBars.firstMatch
         XCTAssertTrue(tabs.waitForExistence(timeout: 20))
-        for label in ["归集","健康","档案","连接"] {
+        for label in ["栖集","健康","档案","连接"] {
             XCTAssertTrue(tabs.buttons[label].exists, label)
         }
         XCTAssertFalse(tabs.buttons["建议"].exists)
@@ -153,8 +153,8 @@ final class ShareFlowTests:XCTestCase {
         let share = app.buttons["测试系统分享"]
         XCTAssertTrue(share.waitForExistence(timeout:15))
         share.tap()
-        let activity = app.otherElements["ActivityListView"].cells["归集"]
-        guard activity.waitForExistence(timeout:10) else { XCTFail("分享菜单中未找到归集");return }
+        let activity = app.otherElements["ActivityListView"].cells["栖集"]
+        guard activity.waitForExistence(timeout:10) else { XCTFail("分享菜单中未找到栖集");return }
         activity.tap()
         let send = app.buttons["发送"]
         guard send.waitForExistence(timeout:15) else { XCTFail("分享扩展没有启动");return }

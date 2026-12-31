@@ -26,7 +26,7 @@ struct PhoneHome: View {
                 LazyVStack(alignment: .leading, spacing: 20) {
                     HStack(spacing: 11) {
                         Postmark(side: 38)
-                        Text("归集").font(.largeTitle.bold()).foregroundStyle(Pine.ink)
+                        Text("栖集").font(.largeTitle.bold()).foregroundStyle(Pine.ink)
                         Spacer()
                         Button("分享说明", systemImage: "questionmark.circle") { help = true }
                         Button("核对回执", systemImage: "arrow.clockwise") {
@@ -86,7 +86,7 @@ struct PhoneHome: View {
                                 VStack(spacing: 11) {
                                     PineGlyph(name: "square.and.arrow.up", size: 45)
                                     Text("从系统分享开始").font(.headline).foregroundStyle(Pine.ink)
-                                    Text("在照片、文件或浏览器里轻点分享，\n选择「归集」发送到 Mac。")
+                                    Text("在照片、文件或浏览器里轻点分享，\n选择「栖集」发送到 Mac。")
                                         .font(.subheadline).foregroundStyle(Pine.muted).lineSpacing(3)
                                     Text("查看分享步骤").font(.footnote.weight(.semibold)).foregroundStyle(Pine.accent)
                                 }.multilineTextAlignment(.center).frame(maxWidth: .infinity)
@@ -219,7 +219,7 @@ private struct ShareHelp: View {
             List {
                 Section {
                     step("square.and.arrow.up", "打开系统分享菜单", "在任意支持系统分享的应用中选取内容，例如照片、链接、文字或文件。")
-                    step("paperplane", "选择「归集」", "没有看到时，横滑到应用列表末尾，轻点「更多」即可找到并加入个人收藏。")
+                    step("paperplane", "选择「栖集」", "没有看到时，横滑到应用列表末尾，轻点「更多」即可找到并加入个人收藏。")
                     step("tray.and.arrow.down", "选好分类，轻点「发送」", "通过个人 iCloud 加密传送。Mac 收存原件后，分享记录会显示回执。")
                 } footer: {
                     Text("收件成功后可在 Mac 的「收件箱」查看原件。跨设备投递需要配置自己的 iCloud 容器和接收密钥。")

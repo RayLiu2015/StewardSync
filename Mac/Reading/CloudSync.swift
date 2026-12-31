@@ -91,7 +91,7 @@ import Combine
                    }
                     let rawKind = record["kind"] as? String
                     guard rawKind == nil || CaptureKind(rawValue: rawKind!) != nil else {
-                        throw LibraryError.message("这段录音使用了较新的记录类型，请更新归集后再同步。")
+                        throw LibraryError.message("这段录音使用了较新的记录类型，请更新栖集后再同步。")
                     }
                     let capture = ReadingCapture(id: id, createdAt: createdAt, duration: record["duration"] as? Double ?? 0,
                         audioFile: file, bookID: (record["bookID"] as? String).flatMap(UUID.init(uuidString:)), source: record["source"] as? String ?? "Apple Watch",
